@@ -1,0 +1,25 @@
+auth:
+  username: fhir
+  password: strong-prod-password
+  database: fhir
+
+primary:
+  persistence:
+    enabled: true
+    size: 50Gi
+
+resources:
+  requests:
+    cpu: 500m
+    memory: 2Gi
+  limits:
+    cpu: 2
+    memory: 4Gi
+
+initdbScripts:
+  01-create-db.sql: |
+    CREATE DATABASE fhir;
+
+  02-create-users.sql: |
+    CREATE USER fhir WITH PASSWORD 'strong-prod-password';
+    GRANT ALL PRIVILEGES ON DATABASE fhir TO fhir;

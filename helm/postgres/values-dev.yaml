@@ -1,0 +1,25 @@
+auth:
+  username: fhir
+  password: fhir123
+  database: fhir
+
+primary:
+  persistence:
+    enabled: true
+    size: 5Gi
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+initdbScripts:
+  01-create-db.sql: |
+    CREATE DATABASE fhir;
+
+  02-create-users.sql: |
+    CREATE USER fhir WITH PASSWORD 'fhir123';
+    GRANT ALL PRIVILEGES ON DATABASE fhir TO fhir;
